@@ -1,28 +1,65 @@
 ---
 import "../styles/global.css";
+import { SITE_URL, LOCALES } from "../config";
 
 interface Props {
   title: string;
   description: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  canonical?: string;
+  schema?: string;
 }
-const { title, description } = Astro.props;
+
+const {
+  title,
+  description,
+  lang = "en",
+  dir = "ltr",
+  canonical,
+  schema,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? `${SITE_URL}${Astro.url.pathname}`;
+const ogImage = `${SITE_URL}/favicon.svg`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
-      // FOUC guard only: apply a stored theme override before first paint.
       try {
         document.querySelector('meta[name="color-scheme"]').content =
           localStorage.getItem("color-scheme") ?? "light dark";
       } catch {}
     </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- hreflang — reciprocal set for all locales -->
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l.lang} href={l.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+
+    <!-- Structured data -->
+    {schema && <script type="application/ld+json" set:html={schema} />}
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
@@ -59,14 +96,17 @@ const { title, description } = Astro.props;
     </main>
 
     <footer class="border-t border-hairline">
-      <div class="mx-auto max-w-[1200px] px-4 py-8 text-sm text-mute sm:px-6">
-        Runs entirely in your browser. No keystrokes are stored or sent anywhere.
+      <div class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+        <p class="text-sm text-mute">Runs entirely in your browser. No keystrokes are stored or sent anywhere.</p>
+        <nav aria-label="Language" class="mt-4 flex flex-wrap gap-3 text-sm text-mute">
+          {LOCALES.map((l) => (
+            <a href={l.href} hreflang={l.lang} class="hover:text-ink transition-colors">{l.label}</a>
+          ))}
+        </nav>
       </div>
     </footer>
 
     <script>
-      // Two-state toggle (modern-web-guidance: dark-mode-toggle): flip what is rendered;
-      // if that equals the OS scheme, drop the override instead of pinning it.
       const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!;
       const systemDark = matchMedia("(prefers-color-scheme: dark)");
       const system = () => (systemDark.matches ? "dark" : "light");

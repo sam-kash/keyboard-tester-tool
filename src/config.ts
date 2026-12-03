@@ -4,9 +4,9 @@ export const SITE_URL = "https://keyboard-tester-78w.pages.dev";
 
 export const LOCALES = [
   { lang: "en", href: `${SITE_URL}/`, label: "English" },
-  { lang: "id", href: `${SITE_URL}/id/`, label: "Bahasa Indonesia" },
-  { lang: "hi", href: `${SITE_URL}/hi/`, label: "हिन्दी" },
+  { lang: "de", href: `${SITE_URL}/de/`, label: "Deutsch" },
+  { lang: "fr", href: `${SITE_URL}/fr/`, label: "Français" },
+  { lang: "es", href: `${SITE_URL}/es/`, label: "Español" },
+  { lang: "ja", href: `${SITE_URL}/ja/`, label: "日本語" },
   { lang: "pt-BR", href: `${SITE_URL}/pt-br/`, label: "Português" },
-  { lang: "fil", href: `${SITE_URL}/fil/`, label: "Filipino" },
-  { lang: "ur", href: `${SITE_URL}/ur/`, label: "اردو" },
 ] as const;

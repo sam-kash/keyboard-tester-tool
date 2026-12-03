@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import KeyboardTester from "../../components/KeyboardTester.astro";
+import { SITE_URL } from "../../config";
+
+const faqs = [
+  {
+    q: "¿Cómo probar todas las teclas del teclado en línea?",
+    a: "Abre este probador de teclado y presiona cada tecla una por una. Las teclas que funcionan se vuelven azules tras registrarse. Las teclas que permanecen grises no están enviando señal a tu ordenador — prueba a presionar más fuerte o usa un puerto USB diferente.",
+  },
+  {
+    q: "¿Por qué algunas teclas de mi teclado no funcionan?",
+    a: "Las tres causas más comunes son: un problema de controlador (reinicia el ordenador), suciedad bajo la tecla (limpia con aire comprimido) o un interruptor físico desgastado. Este probador te indica exactamente qué teclas tienen fallos.",
+  },
+  {
+    q: "¿Qué es el ghosting de teclado y cómo probarlo?",
+    a: "El ghosting ocurre cuando presionas varias teclas a la vez y algunas no se registran. Mantén varias teclas pulsadas simultáneamente y observa el contador 'Pulsadas ahora'. Si el número es menor que las teclas que estás presionando, tu teclado tiene ghosting.",
+  },
+  {
+    q: "¿Cómo probar el teclado de un portátil en línea?",
+    a: "Este probador funciona igual para teclados de portátil que para externos. Haz clic en el layout Mac si usas Mac. Presiona cada tecla una vez y verifica que se vuelva azul. Las teclas pegajosas de portátil suelen registrarse de forma inconsistente.",
+  },
+  {
+    q: "¿Qué teclas del teclado no se pueden probar en el navegador?",
+    a: "La tecla Fn se procesa en el firmware del teclado y no llega al navegador — pruébala manteniendo Fn y pulsando una tecla de función. Los atajos del sistema como Ctrl+Alt+Supr y Alt+F4 son interceptados por el sistema operativo antes de llegar a la página.",
+  },
+];
+
+const schema = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Probador de Teclado Online",
+    url: `${SITE_URL}/es/`,
+    description: "Probador de teclado online gratuito. Pulsa cualquier tecla y se ilumina al instante. Encuentra teclas muertas, pegadas o con ghosting en segundos. Funciona en tu navegador, no se sube nada.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, ChromeOS, Linux",
+    inLanguage: "es",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
+---
+
+<Base
+  title="Probador de Teclado Online — Comprueba Todas las Teclas Gratis"
+  description="Probador de teclado online gratuito. Pulsa cualquier tecla y se ilumina al instante. Encuentra teclas muertas, pegadas o con ghosting en segundos. Funciona en tu navegador, nada se sube."
+  lang="es"
+  schema={schema}
+>
+  <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
+      Probador de Teclado Online
+    </h1>
+    <p class="mt-3 max-w-[60ch] text-base text-body">
+      Presiona cada tecla de tu teclado. Las teclas se iluminan mientras las mantienes y permanecen azules
+      una vez registradas — cualquier tecla que siga gris no está llegando a tu ordenador.
+    </p>
+
+    <div class="mt-8">
+      <KeyboardTester />
+    </div>
+
+    <section class="mt-16 grid gap-8 md:grid-cols-3" aria-labelledby="como-usar">
+      <div>
+        <h2 id="como-usar" class="text-xl font-semibold tracking-[-0.4px] text-ink">Cómo probar tu teclado</h2>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+          <li>Elige el layout Windows o Mac (Mac se detecta automáticamente).</li>
+          <li>Pulsa cada tecla una vez — las que funcionan se vuelven azules.</li>
+          <li>Las teclas que siguen grises no se registraron. Vuelve a presionarlas con firmeza.</li>
+          <li>Usa Restablecer para borrar los resultados y empezar de nuevo.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Comprobar ghosting &amp; rollover</h2>
+        <p class="mt-3 text-sm leading-6">
+          Mantén varias teclas a la vez y observa <strong class="font-medium text-ink">Pulsadas ahora</strong>. Si una tecla mantenida no se ilumina, tu teclado ha alcanzado el límite de rollover. La mayoría de los teclados de oficina gestionan 2–6 teclas simultáneas; los gaming con NKRO, todas.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Teclas que el navegador no ve</h2>
+        <p class="mt-3 text-sm leading-6">
+          La tecla <strong class="font-medium text-ink">Fn</strong> se gestiona dentro del teclado — pruébala con Fn + tecla de función. Los atajos del sistema (Ctrl+Alt+Supr, Alt+F4, ⌘+Q) los intercepta el sistema operativo.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-es">
+      <h2 id="faq-es" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Preguntas frecuentes</h2>
+      <dl class="mt-6 divide-y divide-hairline">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <dt class="font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-sm leading-6 text-body">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

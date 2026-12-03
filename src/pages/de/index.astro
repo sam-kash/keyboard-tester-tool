@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import KeyboardTester from "../../components/KeyboardTester.astro";
+import { SITE_URL } from "../../config";
+
+const faqs = [
+  {
+    q: "Wie teste ich alle Tastaturtasten online?",
+    a: "Öffnen Sie diesen Tastatur-Tester und drücken Sie jede Taste einzeln. Funktionierende Tasten leuchten nach der Registrierung blau auf. Tasten, die grau bleiben, senden kein Signal an Ihren Computer — drücken Sie sie erneut fest oder versuchen Sie einen anderen USB-Anschluss.",
+  },
+  {
+    q: "Warum funktionieren manche Tasten meiner Tastatur nicht?",
+    a: "Die drei häufigsten Ursachen sind: ein Treiberproblem (Computer neu starten), Schmutz unter der Taste (mit Druckluft reinigen) oder ein verschlissener Schalter. Dieser Tester zeigt Ihnen genau, welche Tasten defekt sind.",
+  },
+  {
+    q: "Was ist Tastatur-Ghosting und wie teste ich es?",
+    a: "Ghosting tritt auf, wenn Sie mehrere Tasten gleichzeitig drücken und einige davon nicht registriert werden. Halten Sie mehrere Tasten gleichzeitig gedrückt und beobachten Sie den Zähler 'Jetzt gedrückt'. Ist die Zahl geringer als die Anzahl der gedrückten Tasten, ghostet Ihre Tastatur.",
+  },
+  {
+    q: "Wie teste ich die Tastatur meines Laptops online?",
+    a: "Dieser Tester funktioniert für Laptop-Tastaturen genauso wie für externe. Klicken Sie auf Mac-Layout, wenn Sie einen Mac verwenden. Drücken Sie jede Taste einmal und bestätigen Sie, dass sie blau wird. Klebrige Laptop-Tasten registrieren oft inkonsistent.",
+  },
+  {
+    q: "Welche Tastaturtasten können im Browser nicht getestet werden?",
+    a: "Die Fn-Taste wird in der Tastatur-Firmware verarbeitet und nicht an den Browser gesendet — testen Sie sie, indem Sie Fn und eine Funktionstaste gleichzeitig drücken. Systemkürzel wie Strg+Alt+Entf und Alt+F4 werden vom Betriebssystem abgefangen, bevor sie die Seite erreichen.",
+  },
+];
+
+const schema = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Online Tastatur-Tester",
+    url: `${SITE_URL}/de/`,
+    description: "Kostenloser Online-Tastatur-Tester. Drücken Sie eine beliebige Taste und sehen Sie sie sofort aufleuchten. Finden Sie defekte, hängende oder ghostende Tasten in Sekunden. Läuft im Browser, nichts wird hochgeladen.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, ChromeOS, Linux",
+    inLanguage: "de",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
+---
+
+<Base
+  title="Tastatur-Tester Online — Alle Tasten kostenlos prüfen (Windows & Mac)"
+  description="Kostenloser Online-Tastatur-Tester. Drücken Sie eine beliebige Taste und sehen Sie sie sofort aufleuchten. Defekte, hängende oder ghostende Tasten in Sekunden finden. Läuft im Browser."
+  lang="de"
+  schema={schema}
+>
+  <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
+      Tastatur-Tester Online
+    </h1>
+    <p class="mt-3 max-w-[60ch] text-base text-body">
+      Drücken Sie jede Taste Ihrer Tastatur. Tasten leuchten auf, während Sie sie halten, und bleiben blau,
+      sobald sie registriert wurden — graue Tasten senden kein Signal an Ihren Computer.
+    </p>
+
+    <div class="mt-8">
+      <KeyboardTester />
+    </div>
+
+    <section class="mt-16 grid gap-8 md:grid-cols-3" aria-labelledby="anleitung">
+      <div>
+        <h2 id="anleitung" class="text-xl font-semibold tracking-[-0.4px] text-ink">So testen Sie Ihre Tastatur</h2>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+          <li>Wählen Sie das Windows- oder Mac-Layout (Mac wird automatisch erkannt).</li>
+          <li>Drücken Sie jede Taste einmal — funktionierende Tasten werden blau.</li>
+          <li>Grau gebliebene Tasten haben nicht registriert. Drücken Sie sie erneut fest.</li>
+          <li>Mit Zurücksetzen löschen Sie die Ergebnisse und beginnen neu.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Ghosting &amp; Rollover prüfen</h2>
+        <p class="mt-3 text-sm leading-6">
+          Halten Sie mehrere Tasten gleichzeitig und beobachten Sie <strong class="font-medium text-ink">Jetzt gedrückt</strong>. Leuchtet eine gehaltene Taste nicht auf, hat Ihre Tastatur das Rollover-Limit erreicht. Bürotastaturen schaffen meist 2–6 gleichzeitige Tasten; Gaming-Tastaturen mit NKRO alle.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Tasten, die der Browser nicht sieht</h2>
+        <p class="mt-3 text-sm leading-6">
+          <strong class="font-medium text-ink">Fn</strong> wird in der Tastatur verarbeitet — testen Sie sie mit Fn + Funktionstaste. Systemkürzel (Strg+Alt+Entf, Alt+F4, ⌘+Q) werden vom Betriebssystem abgefangen.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-de">
+      <h2 id="faq-de" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Häufig gestellte Fragen</h2>
+      <dl class="mt-6 divide-y divide-hairline">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <dt class="font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-sm leading-6 text-body">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

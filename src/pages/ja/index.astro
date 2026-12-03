@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import KeyboardTester from "../../components/KeyboardTester.astro";
+import { SITE_URL } from "../../config";
+
+const faqs = [
+  {
+    q: "キーボードの全キーをオンラインでテストするには？",
+    a: "このキーボードテスターを開き、各キーを一つずつ押してください。正常なキーは押した後に青くなります。グレーのままのキーはコンピューターに信号が届いていません — 強めに押し直すか、別のUSBポートを試してください。",
+  },
+  {
+    q: "キーボードのキーが一部効かないのはなぜですか？",
+    a: "よくある原因は3つあります：ドライバーの問題（コンピューターを再起動）、キーの下のゴミ（エアダスターで清掃）、スイッチの物理的な摩耗。このテスターでどのキーが故障しているかを特定できます。",
+  },
+  {
+    q: "キーボードゴーストとは何ですか？テスト方法は？",
+    a: "ゴーストとは、複数のキーを同時に押したときに一部が認識されない現象です。複数のキーを同時に押して「今押中」カウンターを確認してください。押しているキーの数より少なければ、ゴーストが発生しています。",
+  },
+  {
+    q: "ノートパソコンのキーボードをオンラインでテストするには？",
+    a: "このテスターはノートパソコンのキーボードでも外付けキーボードと同様に動作します。Macを使用している場合はMacレイアウトを選択してください。各キーを一度押して青くなることを確認します。べたつくキーは反応が不安定なことがあります。",
+  },
+  {
+    q: "ブラウザでテストできないキーはどれですか？",
+    a: "Fnキーはキーボードのファームウェア内で処理されるためブラウザには届きません — Fn＋ファンクションキーで動作を確認してください。Ctrl+Alt+Delete、Alt+F4、⌘+Qなどのシステムショートカットはブラウザより先にOSに取得されます。",
+  },
+];
+
+const schema = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "オンラインキーボードテスター",
+    url: `${SITE_URL}/ja/`,
+    description: "無料のオンラインキーボードテスター。キーを押すと即座に光ります。壊れたキー、引っかかりキー、ゴーストをすぐに発見。ブラウザで動作し、何もアップロードされません。",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, ChromeOS, Linux",
+    inLanguage: "ja",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
+---
+
+<Base
+  title="キーボードテスター オンライン — 全キーを無料チェック（Windows・Mac）"
+  description="無料のオンラインキーボードテスター。キーを押すと即座に光ります。壊れたキー・引っかかり・ゴーストを数秒で発見。ブラウザで動作し、何もアップロードされません。"
+  lang="ja"
+  schema={schema}
+>
+  <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
+      キーボードテスター オンライン
+    </h1>
+    <p class="mt-3 max-w-[60ch] text-base text-body">
+      キーボードのすべてのキーを押してください。キーは押している間は光り、認識されると青いままになります —
+      グレーのままのキーはコンピューターに届いていません。
+    </p>
+
+    <div class="mt-8">
+      <KeyboardTester />
+    </div>
+
+    <section class="mt-16 grid gap-8 md:grid-cols-3" aria-labelledby="test-howto">
+      <div>
+        <h2 id="test-howto" class="text-xl font-semibold tracking-[-0.4px] text-ink">キーボードのテスト方法</h2>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+          <li>WindowsまたはMacレイアウトを選択します（Macは自動検出）。</li>
+          <li>各キーを一度押します — 正常なキーは青くなります。</li>
+          <li>グレーのままのキーは認識されていません。強めに再度押してください。</li>
+          <li>リセットで結果をクリアして最初からテストできます。</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">ゴーストとロールオーバーの確認</h2>
+        <p class="mt-3 text-sm leading-6">
+          複数のキーを同時に押して<strong class="font-medium text-ink">今押中</strong>カウンターを確認します。押しているキーより数が少ない場合、ロールオーバーの限界に達しています。一般的なオフィス用キーボードは2〜6キーまで対応し、NKROのゲーミングキーボードはすべてのキーを同時認識します。
+        </p>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">ブラウザで検出できないキー</h2>
+        <p class="mt-3 text-sm leading-6">
+          <strong class="font-medium text-ink">Fn</strong>キーはキーボード内部で処理されます — Fn＋ファンクションキーで確認してください。Ctrl+Alt+Delete、⌘+Qなどのシステムショートカットはページが受け取る前にOSに取得されます。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-ja">
+      <h2 id="faq-ja" class="text-2xl font-semibold tracking-[-0.6px] text-ink">よくある質問</h2>
+      <dl class="mt-6 divide-y divide-hairline">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <dt class="font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-sm leading-6 text-body">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

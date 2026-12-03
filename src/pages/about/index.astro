@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="About — Keyboard Tester"
+  description="About Keyboard Tester — a free, browser-based tool that lets you check every key on any keyboard in seconds. No downloads, no accounts, no data sent."
+>
+  <div class="mx-auto max-w-[720px] px-4 pt-14 pb-20 sm:px-6">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[40px] sm:leading-[48px] sm:tracking-[-1.6px]">
+      About Keyboard Tester
+    </h1>
+
+    <div class="mt-10 space-y-8 text-sm leading-7 text-body">
+      <section>
+        <h2 class="text-base font-semibold text-ink">What it is</h2>
+        <p class="mt-3">
+          Keyboard Tester is a free, browser-based tool that lets you check every key on your keyboard without downloading anything or creating an account. Press a key — it lights up. Any key that stays grey is not registering on your computer.
+        </p>
+        <p class="mt-3">
+          It works with every keyboard type: membrane, mechanical, optical, laptop, gaming, and wireless. It detects dead keys, stuck keys, keyboard ghosting, and rollover limits in real time.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-semibold text-ink">How it works</h2>
+        <p class="mt-3">
+          Everything runs directly in your browser using standard web keyboard events. When you press a key, your operating system sends a keycode to the browser, and the tester lights up the matching key on the visual layout. Nothing is transmitted to any server — your keystrokes never leave your device.
+        </p>
+        <p class="mt-3">
+          The tester reads <code class="font-mono text-xs bg-soft px-1 py-0.5 rounded">KeyboardEvent.code</code>, which maps to the physical position of a key rather than the character it produces. This means it works correctly regardless of your OS language setting or keyboard locale.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-semibold text-ink">Why we built it</h2>
+        <p class="mt-3">
+          Most keyboard testers are outdated, ad-heavy, or require you to trust a downloaded application. We built this one to be fast, clean, and completely private — a tool you can use on any device without hesitation.
+        </p>
+        <p class="mt-3">
+          It is free to use and will remain free. We cover running costs through non-intrusive display advertising when it is shown.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-semibold text-ink">Supported keyboards</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>Windows full-size (104-key ANSI)</li>
+          <li>MacBook (76 testable keys; Fn and Touch ID are hardware-only)</li>
+          <li>USB and Bluetooth keyboards</li>
+          <li>Chromebook (Search/Everything key maps to MetaLeft)</li>
+          <li>Any OS: Windows, macOS, Linux, ChromeOS</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-base font-semibold text-ink">Limitations</h2>
+        <p class="mt-3">
+          A small number of keys cannot be tested in a browser by design. The <strong class="font-medium text-ink">Fn key</strong> is processed entirely inside your keyboard's firmware and is never sent to the operating system. System-level shortcuts — Ctrl+Alt+Delete on Windows, ⌘+Q and ⌘+Tab on macOS — are intercepted by the OS before the browser sees them.
+        </p>
+      </section>
+    </div>
+
+    <div class="mt-12 border-t border-hairline pt-8">
+      <p class="text-sm text-mute">
+        Questions? Visit our <a href="/contact/" class="underline underline-offset-2 hover:text-ink transition-colors">contact page</a>.
+      </p>
+    </div>
+  </div>
+</Base>

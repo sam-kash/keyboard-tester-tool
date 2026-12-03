@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Raw tokens from DESIGN.md (Vercel / Geist). Dark values follow Geist's dark ladder.
+   mute is darkened from #8f8f8f to #666 so small captions pass WCAG AA on the canvas. */
+:root {
+  --canvas-l: #fafafa;   --canvas-d: #0a0a0a;
+  --elevated-l: #ffffff; --elevated-d: #111111;
+  --soft-l: #f2f2f2;     --soft-d: #1a1a1a;
+  --ink-l: #171717;      --ink-d: #ededed;
+  --body-l: #4d4d4d;     --body-d: #a1a1a1;
+  --mute-l: #666666;     --mute-d: #8f8f8f;
+  --hairline-l: #ebebeb; --hairline-d: #2e2e2e;
+  --on-ink-l: #ffffff;   --on-ink-d: #0a0a0a;
+  --link-l: #0070f3;     --link-d: #52a8ff;
+  --link-soft-l: #d3e5ff; --link-soft-d: #0f2a4a;
+
+  --canvas: var(--canvas-l); --elevated: var(--elevated-l); --soft: var(--soft-l);
+  --ink: var(--ink-l); --body: var(--body-l); --mute: var(--mute-l);
+  --hairline: var(--hairline-l); --on-ink: var(--on-ink-l);
+  --link: var(--link-l); --link-soft: var(--link-soft-l);
+
+  /* Fallback for browsers without light-dark(): follows the OS only. */
+  @media (prefers-color-scheme: dark) {
+    --canvas: var(--canvas-d); --elevated: var(--elevated-d); --soft: var(--soft-d);
+    --ink: var(--ink-d); --body: var(--body-d); --mute: var(--mute-d);
+    --hairline: var(--hairline-d); --on-ink: var(--on-ink-d);
+    --link: var(--link-d); --link-soft: var(--link-soft-d);
+  }
+  @supports (color: light-dark(white, black)) {
+    --canvas: light-dark(var(--canvas-l), var(--canvas-d));
+    --elevated: light-dark(var(--elevated-l), var(--elevated-d));
+    --soft: light-dark(var(--soft-l), var(--soft-d));
+    --ink: light-dark(var(--ink-l), var(--ink-d));
+    --body: light-dark(var(--body-l), var(--body-d));
+    --mute: light-dark(var(--mute-l), var(--mute-d));
+    --hairline: light-dark(var(--hairline-l), var(--hairline-d));
+    --on-ink: light-dark(var(--on-ink-l), var(--on-ink-d));
+    --link: light-dark(var(--link-l), var(--link-d));
+    --link-soft: light-dark(var(--link-soft-l), var(--link-soft-d));
+  }
+
+  /* The base MUST stay "light dark"; the theme toggle overrides it via the <meta>. */
+  color-scheme: light dark;
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+  accent-color: var(--link);
+}
+
+:root {
+  --sans: "Geist Variable", Arial, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --color-canvas: var(--canvas);
+  --color-elevated: var(--elevated);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-hairline: var(--hairline);
+  --color-on-ink: var(--on-ink);
+  --color-link: var(--link);
+  --color-link-soft: var(--link-soft);
+}
+
+body {
+  @apply bg-canvas text-body font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Theme toggle: show the icon for the scheme currently rendered. CSS-only, so it stays
+   right when the OS scheme changes and needs no JS to be correct. */
+.when-light, .when-dark { display: none; }
+:root:has(meta[name="color-scheme"][content="light"]) .when-light,
+:root:has(meta[name="color-scheme"][content="dark"]) .when-dark { display: inline-flex; }
+@media (prefers-color-scheme: light) {
+  :root:has(meta[name="color-scheme"][content="light dark"]) .when-light { display: inline-flex; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(meta[name="color-scheme"][content="light dark"]) .when-dark { display: inline-flex; }
+}

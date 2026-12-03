@@ -1,0 +1,279 @@
+---
+import { layouts, type Item, type Key, type Layout } from "../data/keyboards";
+
+// Place every key on a quarter-unit grid so 1.25u / 1.75u / 2.25u keys line up exactly.
+type Placed = { key?: Key; stack?: [Key, Key]; col: number; span: number; row: number; rows: number };
+function place(layout: Layout): Placed[] {
+  const out: Placed[] = [];
+  layout.rows.forEach((row, r) => {
+    let x = 0;
+    for (const item of row.items as Item[]) {
+      if ("gap" in item) { x += item.gap; continue; }
+      const w = "stack" in item ? 1 : (item.w ?? 1);
+      const base = { col: x * 4 + 1, span: w * 4, row: r + 1 };
+      out.push("stack" in item ? { ...base, stack: item.stack, rows: 1 } : { ...base, key: item, rows: item.h ?? 1 });
+      x += w;
+    }
+  });
+  return out;
+}
+const boards = layouts.map((l) => ({
+  layout: l,
+  keys: place(l),
+  rowSizes: l.rows.map((r) => `calc(var(--u) * ${r.h ?? 1})`).join(" "),
+  testable: new Set(
+    l.rows.flatMap((r) => r.items.flatMap((i) => ("stack" in i ? i.stack : "code" in i && !i.untestable ? [i] : []))).map((k) => k.code),
+  ).size,
+}));
+---
+
+<section data-tester class="tester">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <fieldset class="seg">
+      <legend class="sr-only">Keyboard layout</legend>
+      {boards.map(({ layout }, i) => (
+        <label>
+          <input type="radio" name="layout" value={layout.id} id={`layout-${layout.id}`} checked={i === 0} data-total={boards[i].testable} />
+          <span>{layout.name}</span>
+        </label>
+      ))}
+    </fieldset>
+    <script is:inline>
+      // Pick the Mac board for Mac visitors before first paint, so the board never swaps.
+      if (/mac/i.test(navigator.userAgentData?.platform ?? navigator.platform)) document.getElementById("layout-mac").checked = true;
+    </script>
+
+    <dl class="stats">
+      <div><dt>Tested</dt><dd><span data-out="tested">0</span>/<span data-out="total">{boards[0].testable}</span></dd></div>
+      <div><dt>Held now</dt><dd data-out="held">0</dd></div>
+      <div><dt>Most at once</dt><dd data-out="max">0</dd></div>
+    </dl>
+  </div>
+
+  <div class="kb-scroll">
+    <div class="kb-board">
+      {boards.map(({ layout, keys, rowSizes }) => (
+        <div
+          class="kb"
+          data-layout={layout.id}
+          style={`--units: ${layout.units}; grid-template-columns: repeat(${layout.units * 4}, 1fr); grid-template-rows: ${rowSizes};`}
+        >
+          {keys.map((p) =>
+            p.stack ? (
+              <div class="stack" style={`grid-column: ${p.col} / span ${p.span}; grid-row: ${p.row};`}>
+                {p.stack.map((k) => <kbd class="key" data-code={k.code}><span class="lbl">{k.label}</span></kbd>)}
+              </div>
+            ) : (
+              <kbd
+                class="key"
+                data-code={p.key!.code}
+                data-untestable={p.key!.untestable ? "" : undefined}
+                title={p.key!.untestable}
+                style={`grid-column: ${p.col} / span ${p.span}; grid-row: ${p.row} / span ${p.rows};`}
+              >
+                {p.key!.shift && <span class="sft">{p.key!.shift}</span>}
+                <span class="lbl">{p.key!.label}</span>
+              </kbd>
+            ),
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-4 md:grid-cols-[1fr_2fr]">
+    <div class="card">
+      <p class="eyebrow">Last key</p>
+      <p class="mt-2 font-mono text-2xl font-medium text-ink" data-out="key">—</p>
+      <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[13px]">
+        <dt class="text-mute">code</dt><dd class="text-ink" data-out="code">—</dd>
+        <dt class="text-mute">location</dt><dd class="text-ink" data-out="loc">—</dd>
+      </dl>
+      <p class="sr-only" aria-live="polite" data-out="live"></p>
+    </div>
+    <div class="card">
+      <div class="flex items-center justify-between">
+        <p class="eyebrow">Key log</p>
+        <button type="button" class="btn-ghost" data-reset>Reset test</button>
+      </div>
+      <ol class="log mt-2" data-out="log"><li class="miss">Press any key to start.</li></ol>
+    </div>
+  </div>
+
+  <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-body">
+    <li class="flex items-center gap-2"><kbd class="key swatch"></kbd> Not pressed yet</li>
+    <li class="flex items-center gap-2"><kbd class="key swatch" data-down></kbd> Held down now</li>
+    <li class="flex items-center gap-2"><kbd class="key swatch" data-hit></kbd> Works — registered</li>
+    <li class="flex items-center gap-2"><kbd class="key swatch" data-untestable></kbd> Browser can't detect</li>
+  </ul>
+</section>
+
+<style>
+  /* Only the board for the selected layout is shown. */
+  .tester:has(#layout-windows:checked) [data-layout="mac"],
+  .tester:has(#layout-mac:checked) [data-layout="windows"] { display: none; }
+
+  .seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--hairline); border-radius: 9999px; background: var(--elevated); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: 6px 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: var(--body); }
+  .seg input:checked + span { background: var(--ink); color: var(--on-ink); }
+  .seg input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  .stats { display: flex; gap: 24px; }
+  .stats dt { font: 500 12px/16px var(--mono); text-transform: uppercase; color: var(--mute); }
+  .stats dd { font: 600 20px/28px var(--sans); letter-spacing: -0.4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .kb-scroll { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 16px; background: var(--elevated); }
+  .kb-board { container-type: inline-size; min-width: 46rem; padding: 16px; }
+  .kb { --u: calc(100cqi / var(--units)); display: grid; }
+  [data-layout="mac"] { --u: calc(min(100cqi, 60rem) / var(--units)); max-width: 60rem; margin-inline: auto; }
+
+  .key {
+    margin: 2px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 4px 6px; min-width: 0;
+    border: 1px solid var(--hairline); border-bottom-width: 2px; border-radius: 6px;
+    background: var(--canvas); color: var(--body);
+    font: 500 clamp(9px, calc(var(--u) * 0.26), 13px)/1.1 var(--sans);
+    overflow: hidden; white-space: nowrap;
+    transition: background-color 120ms, border-color 120ms;
+  }
+  .sft { color: var(--mute); }
+  .lbl { margin-top: auto; }
+  .stack { display: grid; grid-template-rows: 1fr 1fr; }
+  .stack .key { margin-block: 1px; padding-block: 0; justify-content: center; align-items: center; }
+
+  .key[data-hit] { background: var(--link-soft); border-color: var(--link); color: var(--ink); }
+  .key[data-hit] .sft { color: var(--body); }
+  .key[data-down] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); transform: translateY(1px); transition: none; }
+  .key[data-down] .sft { color: inherit; }
+  .key[data-untestable] { border-style: dashed; border-color: var(--mute); background: transparent; color: var(--mute); cursor: help; }
+
+  .swatch { width: 22px; height: 22px; margin: 0; padding: 0; }
+
+  .card { border: 1px solid var(--hairline); border-radius: 12px; background: var(--elevated); padding: 16px 20px; }
+  .eyebrow { font: 500 12px/16px var(--mono); text-transform: uppercase; color: var(--mute); }
+  .btn-ghost { height: 32px; padding: 0 10px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--elevated); color: var(--ink); font-size: 14px; font-weight: 500; }
+  .btn-ghost:hover { background: var(--soft); }
+  .log { height: 7.5rem; overflow-y: auto; font: 400 13px/20px var(--mono); color: var(--ink); }
+  .log :global(li) { display: flex; gap: 12px; }
+  .log :global(.miss) { color: var(--mute); }
+
+  @media (prefers-reduced-motion: reduce) { .key { transition: none; } .key[data-down] { transform: none; } }
+</style>
+
+<script>
+  const tester = document.querySelector<HTMLElement>("[data-tester]")!;
+  const out = (name: string) => tester.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+  const LOCATIONS = ["standard", "left", "right", "numpad"];
+  const LOG_MAX = 50;
+
+  const keysByCode = new Map<string, HTMLElement[]>();
+  const codesByLayout = new Map<string, Set<string>>();
+  for (const board of tester.querySelectorAll<HTMLElement>("[data-layout]")) {
+    const codes = new Set<string>();
+    for (const el of board.querySelectorAll<HTMLElement>("[data-code]")) {
+      const code = el.dataset.code!;
+      keysByCode.set(code, [...(keysByCode.get(code) ?? []), el]);
+      if (!el.hasAttribute("data-untestable")) codes.add(code);
+    }
+    codesByLayout.set(board.dataset.layout!, codes);
+  }
+
+  const hit = new Set<string>();
+  const down = new Set<string>();
+  let max = 0;
+  let logEmpty = true;
+
+  const layout = () => tester.querySelector<HTMLInputElement>('input[name="layout"]:checked')!.value;
+  const mark = (code: string, attr: string, on: boolean) => keysByCode.get(code)?.forEach((el) => el.toggleAttribute(attr, on));
+
+  function renderCounts() {
+    const codes = codesByLayout.get(layout())!;
+    let tested = 0;
+    for (const c of hit) if (codes.has(c)) tested++;
+    out("tested").textContent = String(tested);
+    out("total").textContent = String(codes.size);
+    out("held").textContent = String(down.size);
+    out("max").textContent = String(max);
+  }
+
+  function record(e: KeyboardEvent, code: string) {
+    hit.add(code);
+    mark(code, "data-hit", true);
+    const name = e.key === " " ? "Space" : e.key;
+    out("key").textContent = name;
+    out("code").textContent = code;
+    out("loc").textContent = LOCATIONS[e.location] ?? String(e.location);
+    out("live").textContent = `${name} works`;
+
+    const log = out("log");
+    if (logEmpty) { log.replaceChildren(); logEmpty = false; }
+    const li = document.createElement("li");
+    const onBoard = codesByLayout.get(layout())!.has(code);
+    li.innerHTML = `<span></span><span class="miss"></span>`;
+    li.children[0].textContent = name;
+    li.children[1].textContent = onBoard ? code : `${code} · not on this layout`;
+    log.prepend(li);
+    if (log.children.length > LOG_MAX) log.lastElementChild!.remove();
+  }
+
+  function releaseAll() {
+    for (const c of down) mark(c, "data-down", false);
+    down.clear();
+    renderCounts();
+  }
+
+  addEventListener("keydown", (e) => {
+    const code = e.code || e.key; // a few media/OEM keys report an empty code
+    // Stop the browser acting on keys (scrolling, F5 reload, Alt menu…), except where that
+    // would trap keyboard users: on a focused control, and Tab once it has been tested.
+    const control = (e.target as Element).closest?.("button, a, input, select, textarea");
+    const passthrough = control
+      ? ["Tab", "Enter", "NumpadEnter", "Space", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(code)
+      : code === "Tab" && hit.has("Tab");
+    if (!passthrough) e.preventDefault();
+    if (e.repeat) return;
+
+    down.add(code);
+    mark(code, "data-down", true);
+    max = Math.max(max, down.size);
+    record(e, code);
+    renderCounts();
+  });
+
+  addEventListener("keyup", (e) => {
+    const code = e.code || e.key;
+    // Windows sends Print Screen as keyup only.
+    if (!hit.has(code) && !down.has(code)) record(e, code);
+    // macOS drops other keys' keyup while ⌘ is held, so releasing ⌘ releases everything.
+    if (code === "MetaLeft" || code === "MetaRight") return releaseAll();
+    down.delete(code);
+    mark(code, "data-down", false);
+    renderCounts();
+  });
+
+  // Alt+Tab, the Windows key, etc. move focus away and the keyup never arrives.
+  addEventListener("blur", releaseAll);
+
+  // After a mouse click, drop focus from the control so Space/arrows test keys instead of
+  // re-pressing the button or flipping the layout radio. Keyboard focus is left alone.
+  document.addEventListener("pointerup", (e) => {
+    if ((e.target as Element).closest("button, label")) setTimeout(() => (document.activeElement as HTMLElement)?.blur?.());
+  });
+
+  tester.addEventListener("change", renderCounts);
+
+  tester.querySelector("[data-reset]")!.addEventListener("click", () => {
+    for (const c of hit) mark(c, "data-hit", false);
+    hit.clear();
+    max = 0;
+    out("log").innerHTML = `<li class="miss">Press any key to start.</li>`;
+    logEmpty = true;
+    for (const n of ["key", "code", "loc"]) out(n).textContent = "—";
+    releaseAll();
+  });
+
+  renderCounts(); // the inline script may have switched to the Mac board
+</script>

@@ -118,18 +118,18 @@ const ogImage = `${SITE_URL}/favicon.svg`;
           <!-- Nav columns -->
           <nav aria-label="Site" class="grid grid-cols-3 gap-x-10 gap-y-6 text-sm">
             <div class="flex flex-col gap-2">
-              <p class="text-xs font-semibold uppercase tracking-widest text-mute/60">Tool</p>
+              <p class="text-xs font-semibold uppercase tracking-widest text-mute">Tool</p>
               <a href="/" class="text-mute hover:text-ink transition-colors">Keyboard Tester</a>
               <a href="/about/" class="text-mute hover:text-ink transition-colors">About</a>
               <a href="/contact/" class="text-mute hover:text-ink transition-colors">Contact</a>
             </div>
             <div class="flex flex-col gap-2">
-              <p class="text-xs font-semibold uppercase tracking-widest text-mute/60">Legal</p>
+              <p class="text-xs font-semibold uppercase tracking-widest text-mute">Legal</p>
               <a href="/privacy/" class="text-mute hover:text-ink transition-colors">Privacy</a>
               <a href="/terms/" class="text-mute hover:text-ink transition-colors">Terms</a>
             </div>
             <div class="flex flex-col gap-2">
-              <p class="text-xs font-semibold uppercase tracking-widest text-mute/60">Languages</p>
+              <p class="text-xs font-semibold uppercase tracking-widest text-mute">Languages</p>
               {LOCALES.map((l) => (
                 <a href={l.href} hreflang={l.lang} class="text-mute hover:text-ink transition-colors">{l.label}</a>
               ))}

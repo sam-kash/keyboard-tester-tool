@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import KeyboardTester from "../../components/KeyboardTester.astro";
+import { SITE_URL } from "../../config";
+
+const faqs = [
+  {
+    q: "Comment tester toutes les touches du clavier en ligne ?",
+    a: "Ouvrez ce testeur de clavier et appuyez sur chaque touche une par une. Les touches qui fonctionnent deviennent bleues après l'enregistrement. Les touches qui restent grises n'envoient pas de signal à votre ordinateur — appuyez plus fermement ou essayez un port USB différent.",
+  },
+  {
+    q: "Pourquoi certaines touches de mon clavier ne fonctionnent-elles pas ?",
+    a: "Les trois causes les plus courantes sont : un problème de pilote (redémarrez l'ordinateur), de la poussière sous la touche (nettoyez avec de l'air comprimé) ou un commutateur physique usé. Ce testeur vous indique précisément quelles touches sont défectueuses.",
+  },
+  {
+    q: "Qu'est-ce que le ghosting de clavier et comment le tester ?",
+    a: "Le ghosting se produit lorsque vous appuyez sur plusieurs touches simultanément et que certaines ne sont pas enregistrées. Maintenez plusieurs touches en même temps et observez le compteur 'Maintenant appuyées'. Si le nombre est inférieur au nombre de touches pressées, votre clavier ghost.",
+  },
+  {
+    q: "Comment tester le clavier de mon ordinateur portable en ligne ?",
+    a: "Ce testeur fonctionne pour les claviers d'ordinateurs portables comme pour les claviers externes. Cliquez sur le layout Mac si vous utilisez un Mac. Appuyez sur chaque touche une fois et vérifiez qu'elle devient bleue. Les touches collantes d'un portable s'enregistrent souvent de façon irrégulière.",
+  },
+  {
+    q: "Quelles touches du clavier ne peuvent pas être testées dans un navigateur ?",
+    a: "La touche Fn est traitée dans le firmware du clavier et n'est pas envoyée au navigateur — testez-la en appuyant sur Fn et une touche de fonction. Les raccourcis système comme Ctrl+Alt+Suppr et Alt+F4 sont interceptés par le système d'exploitation avant d'atteindre la page.",
+  },
+];
+
+const schema = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Testeur de Clavier en Ligne",
+    url: `${SITE_URL}/fr/`,
+    description: "Testeur de clavier en ligne gratuit. Appuyez sur n'importe quelle touche et voyez-la s'allumer instantanément. Trouvez les touches mortes, bloquées ou ghostées en quelques secondes. Fonctionne dans votre navigateur, rien n'est envoyé.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, ChromeOS, Linux",
+    inLanguage: "fr",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
+---
+
+<Base
+  title="Testeur de Clavier en Ligne — Vérifiez Toutes les Touches Gratuitement"
+  description="Testeur de clavier en ligne gratuit. Appuyez sur n'importe quelle touche et voyez-la s'allumer instantanément. Touches mortes, bloquées ou ghostées détectées en secondes. Fonctionne dans le navigateur."
+  lang="fr"
+  schema={schema}
+>
+  <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
+      Testeur de Clavier en Ligne
+    </h1>
+    <p class="mt-3 max-w-[60ch] text-base text-body">
+      Appuyez sur chaque touche de votre clavier. Les touches s'allument pendant que vous les maintenez et
+      restent bleues une fois enregistrées — toute touche restant grise n'atteint pas votre ordinateur.
+    </p>
+
+    <div class="mt-8">
+      <KeyboardTester />
+    </div>
+
+    <section class="mt-16 grid gap-8 md:grid-cols-3" aria-labelledby="comment-tester">
+      <div>
+        <h2 id="comment-tester" class="text-xl font-semibold tracking-[-0.4px] text-ink">Comment tester votre clavier</h2>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
+          <li>Choisissez le layout Windows ou Mac (Mac est détecté automatiquement).</li>
+          <li>Appuyez sur chaque touche une fois — les touches qui fonctionnent deviennent bleues.</li>
+          <li>Les touches restées grises n'ont pas été enregistrées. Réappuyez fermement.</li>
+          <li>Utilisez Réinitialiser pour effacer les résultats et recommencer.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Vérifier le ghosting &amp; le rollover</h2>
+        <p class="mt-3 text-sm leading-6">
+          Maintenez plusieurs touches simultanément et observez <strong class="font-medium text-ink">Maintenant appuyées</strong>. Si une touche maintenue ne s'allume pas, votre clavier a atteint sa limite de rollover. La plupart des claviers de bureau gèrent 2 à 6 touches simultanées ; les claviers gaming avec NKRO les gèrent toutes.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Touches invisibles dans le navigateur</h2>
+        <p class="mt-3 text-sm leading-6">
+          La touche <strong class="font-medium text-ink">Fn</strong> est gérée dans le clavier — testez-la avec Fn + touche de fonction. Les raccourcis système (Ctrl+Alt+Suppr, Alt+F4, ⌘+Q) sont interceptés par le système d'exploitation.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="faq-fr">
+      <h2 id="faq-fr" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Questions fréquentes</h2>
+      <dl class="mt-6 divide-y divide-hairline">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <dt class="font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-sm leading-6 text-body">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

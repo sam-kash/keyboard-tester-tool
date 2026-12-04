@@ -1,0 +1,72 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Contact — Keyboard Tester"
+  description="Get in touch with the Keyboard Tester team. Report a bug, suggest a feature, or ask a question."
+>
+  <div class="mx-auto max-w-[720px] px-4 pt-14 pb-20 sm:px-6">
+    <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[40px] sm:leading-[48px] sm:tracking-[-1.6px]">
+      Contact
+    </h1>
+    <p class="mt-4 text-base text-body max-w-[52ch]">
+      Found a bug, have a feature suggestion, or a question? We'd like to hear from you.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-lg border border-hairline bg-elevated p-6">
+        <div class="text-sm font-semibold text-ink">Bug reports</div>
+        <p class="mt-2 text-sm leading-6 text-body">
+          If a key isn't lighting up when it should, or the layout looks wrong for your keyboard, let us know which key, OS, and browser you're using.
+        </p>
+        <a
+          href="mailto:contact@keyboardtester.com"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-2 hover:opacity-70 transition-opacity"
+        >
+          Email us
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <div class="rounded-lg border border-hairline bg-elevated p-6">
+        <div class="text-sm font-semibold text-ink">Feature requests</div>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Want TKL or 60% layouts? ISO support? Key-chatter detection? We track suggestions and prioritise by demand.
+        </p>
+        <a
+          href="mailto:contact@keyboardtester.com"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-2 hover:opacity-70 transition-opacity"
+        >
+          Send a suggestion
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <div class="rounded-lg border border-hairline bg-elevated p-6">
+        <div class="text-sm font-semibold text-ink">Privacy questions</div>
+        <p class="mt-2 text-sm leading-6 text-body">
+          Questions about how this site handles data? Read our <a href="/privacy/" class="underline underline-offset-2 hover:text-ink">Privacy Policy</a> first — it covers everything. If you still have a question, email us.
+        </p>
+        <a
+          href="mailto:contact@keyboardtester.com"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-2 hover:opacity-70 transition-opacity"
+        >
+          Privacy enquiry
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <div class="rounded-lg border border-hairline bg-elevated p-6">
+        <div class="text-sm font-semibold text-ink">Response time</div>
+        <p class="mt-2 text-sm leading-6 text-body">
+          We typically reply within 2–3 business days. For bug reports, include your browser version and OS — it helps us reproduce the issue faster.
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-10 text-xs text-mute">
+      Note: the email address above uses a placeholder domain. Update it in <code class="font-mono bg-soft px-1 py-0.5 rounded">src/pages/contact/index.astro</code> once your domain is live.
+    </p>
+  </div>
+</Base>

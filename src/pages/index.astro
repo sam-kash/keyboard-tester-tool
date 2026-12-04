@@ -1,11 +1,87 @@
 ---
 import Base from "../layouts/Base.astro";
 import KeyboardTester from "../components/KeyboardTester.astro";
+import { SITE_URL } from "../config";
+
+const faqs = [
+  {
+    q: "How do I test all keyboard keys online?",
+    a: "Open this keyboard tester and press every key on your keyboard one by one. Each key lights up blue once it has registered. Any key that stays grey at the end did not reach your computer — press it again to confirm, then try it on a different USB port or in a different browser.",
+  },
+  {
+    q: "Why are some of my keyboard keys not working?",
+    a: "Keys stop working for three common reasons: a software/driver issue (restart and try again), a physical fault like debris under the key (clean it with compressed air), or a hardware failure where the key's contact has worn out. This tester tells you which keys are faulty — from there you can decide whether to clean, repair or replace.",
+  },
+  {
+    q: "What is keyboard ghosting and how do I test for it?",
+    a: "Ghosting happens when you hold several keys at once and one or more of them doesn't register. Hold multiple keys simultaneously and watch the 'Held now' counter on this tester. If the count is lower than the number of keys you're pressing, your keyboard is ghosting those missing keys. Most office keyboards ghost above 3–6 simultaneous keys; gaming keyboards with NKRO ghost none.",
+  },
+  {
+    q: "How do I test my laptop keyboard online?",
+    a: "This tester works on laptop keyboards exactly as it does on external ones. If you're on a Mac, click the Mac layout button — it shows the correct key positions. For Windows laptops, use the Windows layout. Press each key once and check that it turns blue. Laptop keys that feel mushy or sticky often register inconsistently, which shows up as grey keys after repeated presses.",
+  },
+  {
+    q: "What keyboard keys cannot be tested in a browser?",
+    a: "The Fn key is processed inside the keyboard firmware and never sent to the browser — test it by holding Fn and pressing an F-key (the F-key should register). System shortcuts like Ctrl+Alt+Del, Alt+F4, ⌘+Q, and ⌘+Tab are caught by the operating system before the page sees them. On macOS, keys pressed while holding ⌘ may not send a keyup event.",
+  },
+  {
+    q: "How do I check if my keyboard has dead keys?",
+    a: "Press every key on this tester. A dead key is one that never turns blue no matter how many times or how firmly you press it. That means no signal is reaching your computer from that physical switch. Dead keys on a laptop usually indicate hardware failure; on a USB keyboard, try a different port first.",
+  },
+  {
+    q: "What is N-key rollover (NKRO) and how do I test it?",
+    a: "N-key rollover means the keyboard can send every key simultaneously with no ghosting or blocking. To test it, hold as many keys as you can at once and watch the 'Most at once' counter on this tester. A true NKRO keyboard will count every key you're pressing. Standard keyboards typically manage 6-key rollover (6KRO); gaming mechanical keyboards usually offer full NKRO.",
+  },
+  {
+    q: "Can I test a mechanical keyboard online?",
+    a: "Yes. This tester works with all keyboard types — membrane, mechanical, optical, and scissor-switch — because it reads the keycode events that every keyboard sends through the operating system. Connect your mechanical keyboard via USB or Bluetooth and press its keys; they will register and light up the same way.",
+  },
+  {
+    q: "How do I test for keyboard double typing?",
+    a: "Press a single key once quickly and check whether the key log shows the character appearing twice. Double typing (also called key chatter) is a hardware defect where a single press triggers two key events, usually from a worn switch contact. It is common on older mechanical keyboards. This tester logs every keydown event so double types appear as duplicate entries in the key log.",
+  },
+  {
+    q: "Does this keyboard tester work on Mac?",
+    a: "Yes. Click the Mac layout button — it shows the correct positions of the Command, Option, Control, and other Mac-specific keys. The tester auto-selects the Mac layout when it detects a Mac. Note that some Mac-specific key combos (⌘+Q, ⌘+W, ⌘+Tab) are intercepted by macOS and won't register in the browser.",
+  },
+];
+
+const schema = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Keyboard Tester",
+    url: `${SITE_URL}/`,
+    description:
+      "Free online keyboard tester. Press any key and it lights up instantly. Find dead, stuck or ghosting keys in seconds. Runs entirely in your browser — nothing uploaded.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, ChromeOS, Linux",
+    browserRequirements: "Requires a modern browser with keyboard event support",
+    inLanguage: "en",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Keyboard Tester",
+    url: `${SITE_URL}/`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+]);
 ---
 
 <Base
-  title="Keyboard Tester — Check Every Key Online (Windows & Mac)"
-  description="Free online keyboard tester. Press each key and watch it light up on a Windows or Mac layout — find dead, stuck or ghosting keys in seconds. Runs in your browser, nothing is uploaded."
+  title="Keyboard Tester — Check Every Key Free Online"
+  description="Free online keyboard tester. Press any key and it lights up instantly. Find dead, stuck or ghosting keys in seconds. Runs in your browser, nothing uploaded."
+  schema={schema}
 >
   <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
     <h1 class="text-[32px] leading-[40px] font-semibold tracking-[-1.28px] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
@@ -20,31 +96,109 @@ import KeyboardTester from "../components/KeyboardTester.astro";
       <KeyboardTester />
     </div>
 
-    <section class="mt-16 grid gap-8 md:grid-cols-3">
+    <!-- How to use -->
+    <section class="mt-16 grid gap-8 md:grid-cols-3" aria-labelledby="how-to-use">
       <div>
-        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">How to test your keyboard</h2>
+        <h2 id="how-to-use" class="text-xl font-semibold tracking-[-0.4px] text-ink">How to test your keyboard</h2>
         <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-6">
           <li>Choose the Windows or Mac layout (Macs are picked automatically).</li>
-          <li>Press each key once. Working keys turn blue.</li>
-          <li>Any key still grey at the end didn't register. Press it again, firmly, to confirm.</li>
+          <li>Press each key once — working keys turn blue.</li>
+          <li>Any key still grey didn't register. Press it again firmly to confirm.</li>
+          <li>Use Reset to clear results and run again.</li>
         </ol>
       </div>
       <div>
-        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Check for ghosting</h2>
+        <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Check for ghosting &amp; rollover</h2>
         <p class="mt-3 text-sm leading-6">
           Hold several keys at once and watch <strong class="font-medium text-ink">Held now</strong>. If a
-          key you're holding doesn't light up, your keyboard has hit its rollover limit. Many office
-          keyboards manage 2–6 keys at once, while gaming boards with NKRO register all of them.
+          key you're holding doesn't light up, your keyboard has hit its rollover limit. Most office
+          keyboards manage 2–6 keys simultaneously; gaming boards with NKRO register all of them.
+          The <strong class="font-medium text-ink">Most at once</strong> counter records your peak rollover.
         </p>
       </div>
       <div>
         <h2 class="text-xl font-semibold tracking-[-0.4px] text-ink">Keys a browser can't see</h2>
         <p class="mt-3 text-sm leading-6">
-          <strong class="font-medium text-ink">Fn</strong> is handled inside the keyboard, so test it by
-          holding Fn and pressing an F-key. Some system shortcuts (Ctrl+Alt+Del, Alt+F4, ⌘+Q, ⌘+Tab) are
-          caught by your operating system before the page sees them.
+          <strong class="font-medium text-ink">Fn</strong> is handled inside the keyboard — test it by
+          holding Fn and pressing an F-key. System shortcuts (Ctrl+Alt+Del, Alt+F4, ⌘+Q, ⌘+Tab) are
+          caught by the OS before the page sees them.
         </p>
       </div>
+    </section>
+
+    <!-- How to read the result -->
+    <section class="mt-14" aria-labelledby="read-results">
+      <h2 id="read-results" class="text-2xl font-semibold tracking-[-0.6px] text-ink">How to read the result</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-lg border border-hairline bg-elevated p-4">
+          <div class="text-sm font-semibold text-ink">Blue key</div>
+          <p class="mt-1 text-sm text-body">The key registered at least once. It is working normally.</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-elevated p-4">
+          <div class="text-sm font-semibold text-ink">Grey key (after pressing)</div>
+          <p class="mt-1 text-sm text-body">No signal reached the browser. Likely a dead or stuck key — try a different USB port first.</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-elevated p-4">
+          <div class="text-sm font-semibold text-ink">Ghosting</div>
+          <p class="mt-1 text-sm text-body">Held-now count lower than keys pressed. The keyboard is blocking some simultaneous inputs.</p>
+        </div>
+        <div class="rounded-lg border border-hairline bg-elevated p-4">
+          <div class="text-sm font-semibold text-ink">Double entry in log</div>
+          <p class="mt-1 text-sm text-body">A single press produced two events — key chatter from a worn switch. Common on older mechanical keyboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Common problems -->
+    <section class="mt-14" aria-labelledby="problems">
+      <h2 id="problems" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Common keyboard problems and fixes</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div>
+          <h3 class="font-semibold text-ink">Keyboard keys not working</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Restart your computer — a driver reload fixes most transient faults. If the key still fails, try the keyboard on a different computer to confirm it's hardware. For laptops, compressed air under the key cap often clears debris causing a false dead key.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink">Keyboard double typing</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            Key chatter is a switch wear issue. On Windows, the keyboard repeat-delay setting in Accessibility can mask it short-term, but the fix is replacing the switch (mechanical) or the keyboard (membrane). Confirm it here first — the key log shows duplicate entries on a single press.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink">Laptop keyboard keys stuck</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            A stuck key registers continuously or not at all. This tester shows stuck keys as permanently highlighted even without pressing them. On laptops this is usually debris or a faulty scissor-switch hinge — removing the key cap and cleaning underneath resolves most cases.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink">Gaming keyboard ghosting</h3>
+          <p class="mt-2 text-sm leading-6 text-body">
+            If your keyboard misses WASD + Shift + Space combos in games, it has ghosting. Hold those keys here and check that all five appear in the Held-now count. If fewer show up, your keyboard's rollover limit is too low for your game. Upgrade to a keyboard with 6KRO or NKRO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Device specifics -->
+    <section class="mt-14" aria-labelledby="device-specifics">
+      <h2 id="device-specifics" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Windows, Mac, Chromebook and Linux</h2>
+      <p class="mt-4 text-sm leading-6 text-body max-w-[72ch]">
+        This keyboard tester reads raw <code class="font-mono text-xs bg-soft px-1 py-0.5 rounded">KeyboardEvent.code</code> values, which map to physical key positions rather than character output — so it works correctly on any OS language layout. Mac users get an auto-detected Mac layout showing Command, Option, and Control in their correct positions. Chromebook users: the Search/Everything key sends <code class="font-mono text-xs bg-soft px-1 py-0.5 rounded">MetaLeft</code> and lights up on the Windows layout. Linux keyboard layouts map identically to Windows.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mt-14" aria-labelledby="faq">
+      <h2 id="faq" class="text-2xl font-semibold tracking-[-0.6px] text-ink">Frequently asked questions</h2>
+      <dl class="mt-6 divide-y divide-hairline">
+        {faqs.map((f) => (
+          <div class="py-5">
+            <dt class="font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-sm leading-6 text-body">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   </div>
 </Base>
